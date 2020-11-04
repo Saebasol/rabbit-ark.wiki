@@ -37,6 +37,8 @@ In order to receive information for downloading from Downloader, you must follow
 
 Image information to download.
 
+#### Example
+
 ```py
 from rabbitark.utils.default_class import Image
 
@@ -63,6 +65,8 @@ for img in sample_imgs:
 ### Info
 
 This class is finally delivered to the downloader.
+
+#### Example
 
 ```py
 from rabbitark.utils.default_class import Image, Info
@@ -101,3 +105,85 @@ from rabbitark.utils.default_class import Image, Info
 
 [Info("sample1", 1_img_list), Info("sample2", 2_img_list)]
 ```
+
+### function
+
+This is a function called by the downloader.
+
+#### Example
+
+This function is called when a single download from the downloader.
+
+```py
+from rabbitark.utils.default_class import Image, Info
+
+sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
+
+img_list = [Image(img) for img in sample_imgs]
+
+class Sample:
+    # Originally, this parameter contains the parameter value required for download. (URL, etc)
+    async def download_info(self, *args, **kwargs) -> Info:
+        return Info("sample", img_list)
+```
+
+This function is called when downloading multiple files from the downloader.
+
+```py
+from rabbitark.utils.default_class import Image, Info
+
+1_sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
+2_sample_imgs = ["https://www.gstatic.com/webp/gallery/3.jpg","https://www.gstatic.com/webp/gallery/4.jpg"]
+
+1_img_list = [Image(img) for img in 1_sample_imgs]
+2_img_list = [Image(img) for img in 2_sample_imgs]
+
+info_list = [Info("sample1", 1_img_list), Info("sample2", 2_img_list)]
+
+class Sample:
+    # Originally, this parameter contains the parameter value required for download. (URL, etc)
+    async def multiple_download_info(self, *args, **kwargs):
+        for info in info_list:
+            yield info
+```
+
+
+## load
+
+This is a function for loading dynamic modules.
+
+### Example
+
+```py
+from rabbitark.utils.default_class import Image, Info
+
+sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
+
+img_list = [Image(img) for img in sample_imgs]
+
+class Sample:
+    # Originally, this parameter contains the parameter value required for download. (URL, etc)
+    async def download_info(self, *args, **kwargs) -> Info:
+        return Info("sample", img_list)
+
+def load():
+    return Sample()
+```
+
+## Run
+
+Load the module and download the image according to the script
+
+### Example
+
+#### Windows
+```sh
+python -m rabbitark "your_module_path.py"
+```
+
+#### Linux
+```sh
+python3 -m rabbitark "your_module_path.py"
+```
+
+Finish!
