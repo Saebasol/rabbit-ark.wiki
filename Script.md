@@ -19,11 +19,11 @@ request = Requester()
 
 async def request_get(url):
     json = await request.get(url, "text")
-    return json
+    return json.body
 
 async def request_post(url):
     json = await request.post(url, "json", headers={"Accept": "application/json"})
-    return json
+    return json.body
 
 get_result = asyncio.run(request_get("site-url-here"))
 post_result = asyncio.run(request_post("site-url-here"))
