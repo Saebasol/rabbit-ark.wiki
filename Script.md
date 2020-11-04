@@ -39,6 +39,8 @@ Image information to download.
 
 #### Example
 
+If there is no file name, it is taken from the url
+
 ```py
 from rabbitark.utils.default_class import Image
 
@@ -67,6 +69,8 @@ for img in sample_imgs:
 This class is finally delivered to the downloader.
 
 #### Example
+
+Normally request if header is not received
 
 ```py
 from rabbitark.utils.default_class import Image, Info
@@ -123,6 +127,7 @@ img_list = [Image(img) for img in sample_imgs]
 
 class Sample:
     # Originally, this parameter contains the parameter value required for download. (URL, etc)
+    # You can see at https://github.com/Saebasol/rabbit-ark/blob/main/rabbitark/rabbitark.py#L14
     async def download_info(self, *args, **kwargs) -> Info:
         return Info("sample", img_list)
 ```
@@ -142,6 +147,7 @@ info_list = [Info("sample1", 1_img_list), Info("sample2", 2_img_list)]
 
 class Sample:
     # Originally, this parameter contains the parameter value required for download. (URL, etc)
+    # You can see at https://github.com/Saebasol/rabbit-ark/blob/main/rabbitark/rabbitark.py#L14
     async def multiple_download_info(self, *args, **kwargs):
         for info in info_list:
             yield info
@@ -163,6 +169,7 @@ img_list = [Image(img) for img in sample_imgs]
 
 class Sample:
     # Originally, this parameter contains the parameter value required for download. (URL, etc)
+    # You can see at https://github.com/Saebasol/rabbit-ark/blob/main/rabbitark/rabbitark.py#L14
     async def download_info(self, *args, **kwargs) -> Info:
         return Info("sample", img_list)
 
