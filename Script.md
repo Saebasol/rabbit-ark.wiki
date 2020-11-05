@@ -93,7 +93,7 @@ img_list = [Image(img) for img in sample_imgs]
 
 headers = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36"}
 
-Info("sample", img_list, headers)
+Info(img_list, "sample" headers)
 ```
 
 When downloading multiple
@@ -107,7 +107,7 @@ from rabbitark.utils.default_class import Image, Info
 1_img_list = [Image(img) for img in 1_sample_imgs]
 2_img_list = [Image(img) for img in 2_sample_imgs]
 
-[Info("sample1", 1_img_list), Info("sample2", 2_img_list)]
+[Info(1_img_list, "sample"), Info(2_img_list, "sample")]
 ```
 
 ### function
@@ -129,7 +129,7 @@ class Sample:
     # Originally, this parameter contains the parameter value required for download. (URL, etc)
     # You can see at https://github.com/Saebasol/rabbit-ark/blob/main/rabbitark/rabbitark.py#L14
     async def download_info(self, *args, **kwargs) -> Info:
-        return Info("sample", img_list)
+        return Info(img_list, "sample")
 ```
 
 This function is called when downloading multiple files from the downloader.
@@ -143,7 +143,7 @@ from rabbitark.utils.default_class import Image, Info
 1_img_list = [Image(img) for img in 1_sample_imgs]
 2_img_list = [Image(img) for img in 2_sample_imgs]
 
-info_list = [Info("sample1", 1_img_list), Info("sample2", 2_img_list)]
+info_list = [Info(1_img_list, "sample"), Info(2_img_list, "sample")]
 
 class Sample:
     # Originally, this parameter contains the parameter value required for download. (URL, etc)
@@ -171,7 +171,7 @@ class Sample:
     # Originally, this parameter contains the parameter value required for download. (URL, etc)
     # You can see at https://github.com/Saebasol/rabbit-ark/blob/main/rabbitark/rabbitark.py#L14
     async def download_info(self, *args, **kwargs) -> Info:
-        return Info("sample", img_list)
+        return Info(img_list, "sample")
 
 def load():
     return Sample()
