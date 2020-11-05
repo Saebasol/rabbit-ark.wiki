@@ -79,7 +79,7 @@ sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic
 
 img_list = [Image(img) for img in sample_imgs]
 
-Info("sample", img_list)
+Info(img_list,"sample")
 ```
 
 If you need headers when downloading
@@ -93,7 +93,7 @@ img_list = [Image(img) for img in sample_imgs]
 
 headers = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36"}
 
-Info(img_list, "sample" headers)
+Info(img_list, "sample", headers)
 ```
 
 When downloading multiple
