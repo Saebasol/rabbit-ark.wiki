@@ -64,7 +64,7 @@ for img in sample_imgs:
     img_list.append(Image(img, f"{i}.jpg"))
 ```
 
-### Info
+### DownloadInfo
 
 This class is finally delivered to the downloader.
 
