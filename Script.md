@@ -168,12 +168,12 @@ sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic
 
 img_list = [Image(img) for img in sample_imgs]
 
-@RabbitArk.register("custom")
+@RabbitArk.register("sample")
 class Sample:
     # Originally, this parameter contains the parameter value required for download. (URL, etc)
     # You can see at https://github.com/Saebasol/rabbit-ark/blob/main/rabbitark/rabbitark.py#L14
     async def extractor_download(self, *args, **kwargs) -> Info:
-        return Info(img_list, "sample")
+        return DownloadInfo(img_list, "sample")
 
 
 ```
