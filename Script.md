@@ -73,19 +73,19 @@ This class is finally delivered to the downloader.
 Normally request if header is not received
 
 ```py
-from rabbitark.utils.default_class import Image, Info
+from rabbitark.utils.default_class import Image, DownloadInfo
 
 sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
 
 img_list = [Image(img) for img in sample_imgs]
 
-Info(img_list,"sample")
+DownloadInfo(img_list,"sample")
 ```
 
 If you need headers when downloading
 
 ```py
-from rabbitark.utils.default_class import Image, Info
+from rabbitark.utils.default_class import Image, DownloadInfo
 
 sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
 
@@ -93,13 +93,13 @@ img_list = [Image(img) for img in sample_imgs]
 
 headers = {"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.97 Safari/537.36"}
 
-Info(img_list, "sample", headers)
+DownloadInfo(img_list, "sample", headers)
 ```
 
 When downloading multiple
 
 ```py
-from rabbitark.utils.default_class import Image, Info
+from rabbitark.utils.default_class import Image, DownloadInfo
 
 1_sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
 2_sample_imgs = ["https://www.gstatic.com/webp/gallery/3.jpg","https://www.gstatic.com/webp/gallery/4.jpg"]
@@ -107,7 +107,7 @@ from rabbitark.utils.default_class import Image, Info
 1_img_list = [Image(img) for img in 1_sample_imgs]
 2_img_list = [Image(img) for img in 2_sample_imgs]
 
-[Info(1_img_list, "sample"), Info(2_img_list, "sample")]
+[DownloadInfo(1_img_list, "sample"), DownloadInfo(2_img_list, "sample")]
 ```
 
 ### function
@@ -119,7 +119,7 @@ This is a function called by the downloader.
 This function is called when a single download from the downloader.
 
 ```py
-from rabbitark.utils.default_class import Image, Info
+from rabbitark.utils.default_class import Image, DownloadInfo
 
 sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
 
@@ -128,14 +128,14 @@ img_list = [Image(img) for img in sample_imgs]
 class Sample:
     # Originally, this parameter contains the parameter value required for download. (URL, etc)
     # You can see at https://github.com/Saebasol/rabbit-ark/blob/main/rabbitark/rabbitark.py#L14
-    async def download_info(self, *args, **kwargs) -> Info:
-        return Info(img_list, "sample")
+    async def extractor_download(self, *args, **kwargs) -> Info:
+        return DownloadInfo(img_list, "sample")
 ```
 
 This function is called when downloading multiple files from the downloader.
 
 ```py
-from rabbitark.utils.default_class import Image, Info
+from rabbitark.utils.default_class import Image, DownloadInfo
 
 1_sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
 2_sample_imgs = ["https://www.gstatic.com/webp/gallery/3.jpg","https://www.gstatic.com/webp/gallery/4.jpg"]
@@ -143,38 +143,39 @@ from rabbitark.utils.default_class import Image, Info
 1_img_list = [Image(img) for img in 1_sample_imgs]
 2_img_list = [Image(img) for img in 2_sample_imgs]
 
-info_list = [Info(1_img_list, "sample"), Info(2_img_list, "sample")]
+info_list = [DownloadInfo(1_img_list, "sample"), DownloadInfo(2_img_list, "sample")]
 
 class Sample:
     # Originally, this parameter contains the parameter value required for download. (URL, etc)
     # You can see at https://github.com/Saebasol/rabbit-ark/blob/main/rabbitark/rabbitark.py#L14
-    async def multiple_download_info(self, *args, **kwargs):
+    async def multiple_extractor_download(self, *args, **kwargs):
         for info in info_list:
             yield info
 ```
 
 
-## load
+## register
 
-This is a function for loading dynamic modules.
+This is a function for register dynamic modules.
 
 ### Example
 
 ```py
-from rabbitark.utils.default_class import Image, Info
+from rabbitark.utils.default_class import Image, DownloadInfo
+from rabbitark.rabbitark import RabbitArk
 
 sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
 
 img_list = [Image(img) for img in sample_imgs]
 
+@RabbitArk.register("custom")
 class Sample:
     # Originally, this parameter contains the parameter value required for download. (URL, etc)
     # You can see at https://github.com/Saebasol/rabbit-ark/blob/main/rabbitark/rabbitark.py#L14
-    async def download_info(self, *args, **kwargs) -> Info:
+    async def extractor_download(self, *args, **kwargs) -> Info:
         return Info(img_list, "sample")
 
-def load():
-    return Sample()
+
 ```
 
 ## Run
@@ -185,12 +186,12 @@ Load the module and download the image according to the script
 
 #### Windows
 ```sh
-python -m rabbitark "your_module_path.py"
+python -m rabbitark --custom_extractor "your_module_path.py" extractor_name
 ```
 
 #### Linux
 ```sh
-python3 -m rabbitark "your_module_path.py"
+python3 -m rabbitark --custom_extractor "your_module_path.py" extractor_name
 ```
 
 Finish!
