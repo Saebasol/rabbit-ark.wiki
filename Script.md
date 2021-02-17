@@ -101,13 +101,13 @@ When downloading multiple
 ```py
 from rabbitark.utils.default_class import Image, DownloadInfo
 
-1_sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
-2_sample_imgs = ["https://www.gstatic.com/webp/gallery/3.jpg","https://www.gstatic.com/webp/gallery/4.jpg"]
+one_sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
+two_sample_imgs = ["https://www.gstatic.com/webp/gallery/3.jpg","https://www.gstatic.com/webp/gallery/4.jpg"]
 
-1_img_list = [Image(img) for img in 1_sample_imgs]
-2_img_list = [Image(img) for img in 2_sample_imgs]
+one_img_list = [Image(img) for img in one_sample_imgs]
+two_img_list = [Image(img) for img in two_sample_imgs]
 
-[DownloadInfo(1_img_list, "sample"), DownloadInfo(2_img_list, "sample")]
+[DownloadInfo(one_img_list, "sample"), DownloadInfo(two_img_list, "sample")]
 ```
 
 ### function
@@ -137,13 +137,13 @@ This function is called when downloading multiple files from the downloader.
 ```py
 from rabbitark.utils.default_class import Image, DownloadInfo
 
-1_sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
-2_sample_imgs = ["https://www.gstatic.com/webp/gallery/3.jpg","https://www.gstatic.com/webp/gallery/4.jpg"]
+one_sample_imgs = ["https://www.gstatic.com/webp/gallery/1.jpg","https://www.gstatic.com/webp/gallery/2.jpg"]
+two_sample_imgs = ["https://www.gstatic.com/webp/gallery/3.jpg","https://www.gstatic.com/webp/gallery/4.jpg"]
 
-1_img_list = [Image(img) for img in 1_sample_imgs]
-2_img_list = [Image(img) for img in 2_sample_imgs]
+one_img_list = [Image(img) for img in one_sample_imgs]
+two_img_list = [Image(img) for img in two_sample_imgs]
 
-info_list = [DownloadInfo(1_img_list, "sample"), DownloadInfo(2_img_list, "sample")]
+info_list = [DownloadInfo(one_img_list, "sample"), DownloadInfo(two_img_list, "sample")]
 
 class Sample:
     # Originally, this parameter contains the parameter value required for download. (URL, etc)
